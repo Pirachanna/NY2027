@@ -1,0 +1,762 @@
+﻿:root {
+  --bg-deep: #04030e;
+  --bg-midnight: #0b0a24;
+  --bg-violet: #1d113d;
+  --bg-magenta: #36143b;
+  --gold-bright: #ffe8b0;
+  --gold-champagne: #f2c97d;
+  --gold-deep: #c99245;
+  --rose-soft: #f7b7cd;
+  --rose-glow: #e87ea6;
+  --glass-bg: rgba(12, 10, 28, 0.46);
+  --glass-border: rgba(255, 224, 178, 0.18);
+  --glass-border-hover: rgba(255, 224, 178, 0.42);
+  --text-primary: rgba(255, 248, 236, 0.96);
+  --text-secondary: rgba(238, 218, 228, 0.78);
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Main viewport container */
+.ny-scene {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 105%, #34163c 0%, #1b1138 30%, #0b0a22 65%, #04030d 100%);
+  cursor: pointer;
+}
+
+/* Subtle cinematic vignette & film grain */
+.ny-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 48%, rgba(0, 0, 0, 0) 45%, rgba(4, 3, 12, 0.56) 100%),
+    linear-gradient(to top, rgba(4, 2, 12, 0.72) 0%, rgba(4, 2, 12, 0) 20%),
+    linear-gradient(to bottom, rgba(4, 3, 12, 0.42) 0%, rgba(4, 3, 12, 0) 16%);
+}
+
+.ny-film-grain {
+  position: fixed;
+  inset: -10%;
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+/* New Year gift backdrop behind live FireworksCanvas */
+.ny-gift-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ny-gift-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  animation: coupleBreathing 24s ease-in-out infinite alternate;
+  filter: brightness(0.62) saturate(1.18) hue-rotate(-14deg) contrast(1.14);
+}
+
+.ny-gift-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 88%, rgba(112, 34, 98, 0.34) 0%, rgba(36, 16, 68, 0.24) 45%, transparent 78%),
+    radial-gradient(ellipse 56% 42% at 20% 28%, rgba(56, 36, 134, 0.38) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 42% at 80% 24%, rgba(108, 32, 108, 0.32) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(4, 3, 18, 0.72) 0%, rgba(14, 10, 44, 0.5) 45%, rgba(28, 12, 54, 0.56) 78%, rgba(6, 3, 16, 0.86) 100%);
+}
+
+/* Full-bleed deeply saturated midnight-blue/indigo/violet/magenta backdrop matching inside screen exactly */
+.midnight-base {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 94%, rgba(132, 42, 108, 0.3) 0%, rgba(56, 20, 82, 0.22) 42%, transparent 76%),
+    radial-gradient(ellipse 54% 42% at 14% 26%, rgba(62, 42, 146, 0.36) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 44% at 86% 24%, rgba(124, 36, 114, 0.3) 0%, transparent 68%),
+    linear-gradient(180deg, #030310 0%, #0b0826 32%, #1a103e 64%, #26113c 88%, #090415 100%);
+}
+
+/* ==================== Sky Backdrop (full-bleed before open, upper-sky blend after open) ==================== */
+.sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: mask-image 1.2s ease, -webkit-mask-image 1.2s ease;
+}
+
+.ny-scene.is-celebrating .sky-backdrop {
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 36%, rgba(0, 0, 0, 0.28) 64%, rgba(0, 0, 0, 0) 90%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.94) 36%, rgba(0, 0, 0, 0.28) 64%, rgba(0, 0, 0, 0) 90%);
+}
+
+.sky-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 72% 50% at 50% 90%, rgba(212, 78, 146, 0.28) 0%, rgba(96, 32, 112, 0.18) 45%, transparent 78%),
+    radial-gradient(ellipse 58% 44% at 16% 28%, rgba(96, 56, 182, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 58% 44% at 84% 24%, rgba(168, 48, 134, 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 26% at 50% 18%, rgba(255, 206, 148, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(18, 14, 56, 0.42) 0%, rgba(52, 22, 92, 0.28) 48%, rgba(0, 0, 0, 0) 100%);
+}
+
+.sky-aurora {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 52% 28% at 24% 40%, rgba(232, 96, 174, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 26% at 76% 36%, rgba(132, 108, 255, 0.19) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 22% at 50% 60%, rgba(255, 198, 132, 0.12) 0%, transparent 70%);
+  filter: blur(42px);
+  animation: auroraDrift 20s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+    opacity: 0.8;
+  }
+}
+
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.42;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(36px);
+  will-change: transform;
+}
+
+.cloud-1 {
+  width: 55vw;
+  height: 22vh;
+  top: 12%;
+  left: -15%;
+  background: radial-gradient(ellipse at center, rgba(120, 74, 158, 0.34), rgba(28, 18, 56, 0) 72%);
+  animation: cloudFloat1 64s linear infinite;
+}
+
+.cloud-2 {
+  width: 48vw;
+  height: 20vh;
+  top: 28%;
+  left: 35%;
+  background: radial-gradient(ellipse at center, rgba(186, 86, 134, 0.22), rgba(28, 18, 56, 0) 72%);
+  animation: cloudFloat2 78s linear infinite;
+}
+
+.cloud-3 {
+  width: 60vw;
+  height: 26vh;
+  top: 52%;
+  left: 10%;
+  background: radial-gradient(ellipse at center, rgba(84, 52, 132, 0.28), rgba(20, 12, 42, 0) 72%);
+  animation: cloudFloat1 88s linear infinite reverse;
+}
+
+@keyframes cloudFloat1 {
+  0% { transform: translateX(-8vw); }
+  50% { transform: translateX(18vw); }
+  100% { transform: translateX(-8vw); }
+}
+
+@keyframes cloudFloat2 {
+  0% { transform: translateX(12vw); }
+  50% { transform: translateX(-22vw); }
+  100% { transform: translateX(12vw); }
+}
+
+.stars-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== Dynamic Glow Behind Couple ==================== */
+.fw-back-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.22s ease-out;
+  will-change: opacity, background;
+}
+
+/* ==================== Fireworks Canvases (ironclad soft mask protecting couple's faces!) ==================== */
+.fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fireworks-back {
+  z-index: 8;
+}
+
+.fireworks-front {
+  z-index: 12;
+  mix-blend-mode: screen;
+}
+
+.ny-scene.is-celebrating .fireworks-back {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 39%, rgba(0, 0, 0, 0) 61%, rgba(0, 0, 0, 1) 76%, rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, 0) 39%, rgba(0, 0, 0, 0) 61%, rgba(0, 0, 0, 1) 76%, rgba(0, 0, 0, 1) 100%);
+}
+
+.ny-scene.is-celebrating .fireworks-front {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 23%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 1) 77%, rgba(0, 0, 0, 1) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 23%, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 1) 77%, rgba(0, 0, 0, 1) 100%);
+}
+
+@media (orientation: portrait) {
+  .ny-scene.is-celebrating .fireworks-back {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%);
+  }
+  .ny-scene.is-celebrating .fireworks-front {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0) 100%);
+  }
+}
+
+/* ==================== Couple Stage (completely hidden until gift box opens!) ==================== */
+.couple-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.55s cubic-bezier(0.22, 1, 0.36, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.couple-stage.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.couple-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.couple-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  transform: scale(1.015);
+  animation: coupleBreathing 22s ease-in-out infinite alternate;
+  will-change: transform;
+  filter: contrast(1.05) saturate(1.12) brightness(0.98);
+}
+
+/* When we have a clean alpha foreground cutout, the fireworks render cleanly BEHIND it! */
+.couple-fg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.couple-fg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  transform: scale(1.015);
+  animation: coupleBreathing 20s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+
+.couple-rim-light {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+  will-change: opacity, background;
+}
+
+/* Blend sky edge smoothly when displaying full photographic background */
+.couple-sky-feather {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 4, 22, 0.42) 0%,
+      rgba(22, 10, 48, 0.14) 30%,
+      rgba(16, 10, 40, 0.0) 54%,
+      rgba(12, 6, 26, 0.08) 86%,
+      rgba(4, 2, 12, 0.48) 100%
+    );
+}
+
+@keyframes coupleBreathing {
+  0% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+/* Portrait composition keeps couple prominent lower-center with generous sky above */
+@media (orientation: portrait) {
+  .couple-bg-img,
+  .couple-fg-img {
+    object-position: center bottom;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .couple-bg-img,
+  .couple-fg-img {
+    object-position: center 58%;
+  }
+}
+
+/* ==================== Romantic Atmosphere (Particles & Hearts) ==================== */
+.atmosphere-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* ==================== New Year 2027 Typography (Larger, Grand & Commanding!) ==================== */
+.ny-title-wrap {
+  position: fixed;
+  top: clamp(16px, 3.2vh, 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  width: min(94vw, 1080px);
+  text-align: center;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 0.45vh, 6px);
+}
+
+.ny-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.88rem, 1.8vw, 1.28rem);
+  letter-spacing: 0.28em;
+  text-transform: none;
+  color: rgba(255, 224, 232, 0.88);
+  text-shadow:
+    0 2px 18px rgba(232, 126, 166, 0.55),
+    0 0 8px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ny-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 4.2vw, 3.65rem);
+  letter-spacing: clamp(0.18em, 0.34em, 0.38em);
+  text-indent: clamp(0.18em, 0.34em, 0.38em);
+  line-height: 1.1;
+  text-transform: uppercase;
+  background: linear-gradient(
+    115deg,
+    #fff4d8 0%,
+    #f6cf84 24%,
+    #ffedf4 48%,
+    #f4c574 72%,
+    #fff2cf 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(242, 198, 120, 0.48))
+          drop-shadow(0 0 42px rgba(232, 120, 168, 0.28))
+          drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: goldShimmer 9s linear infinite;
+}
+
+.ny-year-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+}
+
+.ny-year-line {
+  width: clamp(28px, 6vw, 84px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 206, 132, 0.85), rgba(247, 183, 205, 0.65));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: opacity 1.4s ease 0.8s, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.8s;
+}
+
+.ny-year-line.right {
+  background: linear-gradient(270deg, transparent, rgba(246, 206, 132, 0.85), rgba(247, 183, 205, 0.65));
+  transform-origin: left center;
+}
+
+.ny-year {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3.35rem, 8.8vw, 7.1rem);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  line-height: 0.94;
+  background: linear-gradient(
+    180deg,
+    #fffaf0 0%,
+    #ffe39f 30%,
+    #f2bc6d 56%,
+    #f7adc8 84%,
+    #ffdfab 100%
+  );
+  background-size: 100% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(255, 208, 128, 0.62))
+          drop-shadow(0 0 58px rgba(235, 118, 168, 0.38))
+          drop-shadow(0 6px 20px rgba(0, 0, 0, 0.82));
+  opacity: 0;
+  transform: translateY(22px) scale(0.84);
+  transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, transform 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.ny-subtitle {
+  margin-top: clamp(2px, 0.45vh, 5px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.86rem, 1.4vw, 1.12rem);
+  letter-spacing: 0.09em;
+  color: rgba(255, 240, 232, 0.94);
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.96),
+    0 0 12px rgba(8, 4, 22, 0.85),
+    0 0 22px rgba(247, 183, 205, 0.42);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.6s ease 1.15s, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.15s;
+}
+
+.ny-name-showcase {
+  margin-top: clamp(4px, 0.7vh, 10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 20px);
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transition: opacity 1.7s ease 0.9s, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s;
+}
+
+.ny-title-wrap.visible .ny-name-showcase {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ny-name-wing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ny-wing-bar {
+  width: clamp(22px, 4.5vw, 62px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 206, 140, 0.85), rgba(248, 174, 206, 0.8));
+}
+
+.ny-name-wing.right .ny-wing-bar {
+  background: linear-gradient(270deg, transparent, rgba(246, 206, 140, 0.85), rgba(248, 174, 206, 0.8));
+}
+
+.ny-wing-gem {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #fff8e2, #f5b8d0);
+  box-shadow: 0 0 12px rgba(255, 214, 152, 0.95), 0 0 18px rgba(242, 134, 182, 0.7);
+  animation: gemPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes gemPulse {
+  0% { opacity: 0.65; transform: rotate(45deg) scale(0.85); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1.22); }
+}
+
+.ny-name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(118, 32, 88, 0.28) 0%, rgba(42, 14, 58, 0.08) 65%, transparent 100%);
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.55rem, 5.8vw, 4.35rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  overflow: visible;
+}
+
+.ny-name-text {
+  background: linear-gradient(
+    110deg,
+    #fff9ec 0%,
+    #ffd792 22%,
+    #ffb8d2 45%,
+    #fff6e6 62%,
+    #f7c578 82%,
+    #ffc2da 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 16px rgba(255, 198, 136, 0.65))
+    drop-shadow(0 0 32px rgba(242, 118, 174, 0.55))
+    drop-shadow(0 4px 14px rgba(0, 0, 0, 0.92));
+  animation: nameLiquidShimmer 6.8s linear infinite;
+}
+
+@keyframes nameLiquidShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 240% center; }
+}
+
+.ny-name-emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', system-ui, sans-serif;
+  font-style: normal;
+  font-size: 0.66em;
+  vertical-align: middle;
+  margin-left: 0.18em;
+  letter-spacing: 0;
+  display: inline-block;
+  text-shadow: none;
+  filter: drop-shadow(0 0 14px rgba(248, 138, 188, 0.72));
+  animation: emojiBeat 2.4s ease-in-out infinite;
+}
+
+@keyframes emojiBeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.16); }
+  36% { transform: scale(0.98); }
+  52% { transform: scale(1.1); }
+}
+
+/* Revealed states */
+.ny-title-wrap.visible .ny-heading {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ny-title-wrap.visible .ny-year {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: yearPulse 5.5s ease-in-out 2.4s infinite alternate;
+}
+
+.ny-title-wrap.visible .ny-year-line {
+  opacity: 0.9;
+  transform: scaleX(1);
+}
+
+.ny-title-wrap.visible .ny-name {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ny-sparkle-layer {
+  position: absolute;
+  inset: -40px -60px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ny-title-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0%, #ffd98a 42%, rgba(247, 162, 198, 0.3) 72%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 226, 152, 0.9);
+  animation: titleSparkTwinkle var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
+  opacity: 0;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 240% center; }
+}
+
+@keyframes yearPulse {
+  0% {
+    filter: drop-shadow(0 0 24px rgba(255, 208, 128, 0.56))
+            drop-shadow(0 0 50px rgba(235, 118, 168, 0.34))
+            drop-shadow(0 6px 20px rgba(0, 0, 0, 0.82));
+  }
+  100% {
+    filter: drop-shadow(0 0 38px rgba(255, 222, 150, 0.82))
+            drop-shadow(0 0 74px rgba(242, 134, 182, 0.52))
+            drop-shadow(0 6px 20px rgba(0, 0, 0, 0.82));
+  }
+}
+
+@keyframes titleSparkTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.3) translateY(0);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.15) translateY(-6px);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(0.8) translateY(-10px);
+  }
+}
+
+@media (orientation: portrait) {
+  .ny-title-wrap {
+    top: max(env(safe-area-inset-top, 16px), 6.5vh);
+    gap: 6px;
+  }
+  .ny-heading {
+    font-size: clamp(1.2rem, 5.2vw, 2.2rem);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+  .ny-year {
+    font-size: clamp(3rem, 15vw, 5.2rem);
+  }
+  .ny-name {
+    font-size: clamp(1.8rem, 7.5vw, 2.5rem);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .ny-title-wrap {
+    top: 14px;
+    gap: 2px;
+  }
+  .ny-heading {
+    font-size: clamp(1.1rem, 3vw, 1.85rem);
+  }
+  .ny-year {
+    font-size: clamp(2.1rem, 6.2vw, 3.4rem);
+  }
+  .ny-eyebrow,
+  .ny-subtitle {
+    font-size: 0.78rem;
+  }
+}
+
+/* ==================== Gift Box Overlay Wrapper (GitHub GiftBox.css owns all .ms-* & .p6-* styling verbatim!) ==================== */
+.entry-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+  cursor: default;
+}
+
+.entry-overlay.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
