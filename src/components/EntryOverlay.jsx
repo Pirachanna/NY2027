@@ -1,7 +1,14 @@
 import React, { useCallback } from 'react';
 import GiftBox from './GiftBox/GiftBox.jsx';
 
-export default function EntryOverlay({ leaving, onEnter, openEmoji = '🥰', cardEmoji = '💖' }) {
+export default function EntryOverlay({
+  leaving,
+  onEnter,
+  outerTitleEmoji = '😍',
+  outerCaptionEmoji = '💕',
+  openEmoji = '🥰',
+  cardEmoji = '💖',
+}) {
   const handleOpenComplete = useCallback(() => {
     onEnter();
   }, [onEnter]);
@@ -15,8 +22,8 @@ export default function EntryOverlay({ leaving, onEnter, openEmoji = '🥰', car
     >
       <GiftBox
         eyebrow=""
-        title=""
-        invitationText=""
+        title={`Oii En Alagu Chella Kuttiye..${outerTitleEmoji}`}
+        invitationText={`I Love You Di En Alagiyeee...${outerCaptionEmoji}`}
         buttonLabel={`Open Pannu Prachu Bhuvana...${openEmoji}`}
         hintText=""
         untyingText=""

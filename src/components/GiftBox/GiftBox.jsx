@@ -138,6 +138,25 @@ function RomanticSilkBowDefs() {
 }
 
 /**
+ * Keeps trailing emoji crisp and upright inside italic serif gift-box headings.
+ */
+function renderWithTrailingEmoji(text) {
+  if (!text) return text;
+  const match = text.match(
+    /^(.*?)(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)$/u
+  );
+  if (!match) return text;
+  return (
+    <>
+      {match[1]}
+      <span className="ms-gift-emoji" aria-hidden="true">
+        {match[2]}
+      </span>
+    </>
+  );
+}
+
+/**
  * Midnight Atelier Jewel Keepsake 3D Gift Box.
  * @param {object} [props]
  * @param {string} [props.title]
@@ -328,9 +347,9 @@ export default function GiftBox({
                 <svg viewBox="0 0 24 22" className="p6-ornament-heart" aria-hidden="true">
                   <defs>
                     <linearGradient id="p6-orn-heart-gold" x1="15%" y1="0%" x2="85%" y2="100%">
-                      <stop offset="0%" stopColor="#FFFFFF" />
-                      <stop offset="48%" stopColor="#F5E6C8" />
-                      <stop offset="100%" stopColor="#9AB8FF" />
+                      <stop offset="0%" stopColor="#FFFDF6" />
+                      <stop offset="48%" stopColor="#FFE0A8" />
+                      <stop offset="100%" stopColor="#F4A5C2" />
                     </linearGradient>
                   </defs>
                   <path
@@ -342,7 +361,7 @@ export default function GiftBox({
                 <span className="p6-ornament-line" />
               </div>
               {eyebrow && <p className="ms-gift-eyebrow">{eyebrow}</p>}
-              {title && <h1 className="ms-gift-title">{title}</h1>}
+              {title && <h1 className="ms-gift-title">{renderWithTrailingEmoji(title)}</h1>}
             </div>
           )}
 
@@ -809,7 +828,7 @@ export default function GiftBox({
           <div className="ms-gift-footer">
             {stage !== 'opened' && stageCaption && (
               <p key={stage} className="ms-gift-caption">
-                {stageCaption}
+                {renderWithTrailingEmoji(stageCaption)}
               </p>
             )}
 

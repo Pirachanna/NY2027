@@ -4,6 +4,7 @@ import FireworksCanvas from './components/FireworksCanvas.jsx';
 import CoupleStage from './components/CoupleStage.jsx';
 import RomanticAtmosphere from './components/RomanticAtmosphere.jsx';
 import NewYearTitle from './components/NewYearTitle.jsx';
+import NewYearWishes from './components/NewYearWishes.jsx';
 import EntryOverlay from './components/EntryOverlay.jsx';
 import { soundEngine } from './audio/SoundEngine.js';
 import nyGiftBgLandscape from './assets/images/ny_gift_bg_landscape.jpg';
@@ -58,11 +59,8 @@ export default function App() {
   const handleEnter = useCallback(async () => {
     if (started) return;
     await soundEngine.start();
-    soundEngine.setMusicEnabled(true);
-    soundEngine.setMusicVolume(0.72);
     soundEngine.setSfxEnabled(true);
-    soundEngine.setSfxVolume(0.78);
-    soundEngine.playMagicalSparkle(1.1);
+    soundEngine.setSfxVolume(0.86);
 
     setOverlayLeaving(true);
     setStarted(true);
@@ -73,6 +71,7 @@ export default function App() {
   const handleSceneClick = useCallback(
     (e) => {
       if (!started) return;
+      if (e.target.closest?.('.ny-wish-dock')) return;
       if (fireworksApiRef.current) {
         fireworksApiRef.current.launchAt(e.clientX, e.clientY);
       }
@@ -126,6 +125,9 @@ export default function App() {
         name={`${LOVED_ONE_NAME}...${emojis.name}`}
       />
 
+      {/* Rotating romantic New Year wishes with dual Heartbeat ECG (no timer) */}
+      <NewYearWishes visible={titleVisible} />
+
       {/* Soft cinema vignette & delicate film grain */}
       <div className="ny-vignette" aria-hidden="true" />
       <div className="ny-film-grain" aria-hidden="true" />
@@ -134,6 +136,8 @@ export default function App() {
       <EntryOverlay
         leaving={overlayLeaving}
         onEnter={handleEnter}
+        outerTitleEmoji={emojis.outerTitle}
+        outerCaptionEmoji={emojis.outerCaption}
         openEmoji={emojis.openButton}
         cardEmoji={emojis.cardLove}
       />
