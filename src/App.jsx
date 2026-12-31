@@ -32,25 +32,29 @@ export default function App() {
   const flashDecayTimerRef = useRef(null);
 
   useEffect(() => {
-    // Try starting crackers sound immediately for gift-box background, and also
-    // unlock seamlessly on the very first user gesture anywhere on the screen
+    // Try starting crackers sound immediately for gift-box background.
+    // Browsers block Web Audio autoplay until a trusted gesture, so keep listening
+    // across click/touchend/pointerdown/keydown until AudioContext is actually running!
     soundEngine.setSfxEnabled(true);
     soundEngine.setSfxVolume(0.36);
     soundEngine.start().catch(() => {});
 
-    const unlockAudio = () => {
-      soundEngine.start().catch(() => {});
+    const events = ['click', 'touchend', 'pointerdown', 'keydown'];
+    const detach = () => {
+      events.forEach((ev) => window.removeEventListener(ev, unlockAudio));
+    };
+    const unlockAudio = async () => {
+      await soundEngine.start().catch(() => {});
       soundEngine.setSfxEnabled(true);
       soundEngine.setSfxVolume(0.36);
+      if (soundEngine.ctx?.state === 'running') {
+        detach();
+      }
     };
-    window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-    window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
-    window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
+    events.forEach((ev) => window.addEventListener(ev, unlockAudio, { passive: true }));
 
     return () => {
-      window.removeEventListener('pointerdown', unlockAudio);
-      window.removeEventListener('touchstart', unlockAudio);
-      window.removeEventListener('keydown', unlockAudio);
+      detach();
       if (flashDecayTimerRef.current) clearTimeout(flashDecayTimerRef.current);
     };
   }, []);
