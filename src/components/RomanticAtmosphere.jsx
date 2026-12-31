@@ -95,8 +95,8 @@ export default function RomanticAtmosphere({ started }) {
     const buildScene = () => {
       const mobile = width < 768;
 
-      motes = Array.from({ length: mobile ? 56 : 112 }, () => ({
-        x: Math.random() * width,
+      motes = Array.from({ length: mobile ? 42 : 84 }, () => ({
+        x: started ? pickSideX() : Math.random() * width,
         y: Math.random() * height,
         r: (1.0 + Math.random() * 2.5) * 3.2,
         vy: -7 - Math.random() * 15,
@@ -107,22 +107,17 @@ export default function RomanticAtmosphere({ started }) {
         sprite: motePalette[Math.floor(Math.random() * motePalette.length)],
       }));
 
-      bokehOrbs = Array.from({ length: mobile ? 20 : 38 }, () => {
-        const edgeBand = Math.random() < 0.72;
-        const x = edgeBand ? pickSideX() : Math.random() * width;
-        const y = edgeBand ? Math.random() * height : height * (0.7 + Math.random() * 0.3);
-        return {
-          x,
-          y,
-          r: (mobile ? 22 : 30) + Math.random() * (mobile ? 44 : 76),
-          vx: (Math.random() - 0.5) * 6,
-          vy: -3 - Math.random() * 7,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.4 + Math.random() * 0.65,
-          alpha: 0.1 + Math.random() * 0.14,
-          sprite: bokehPalette[Math.floor(Math.random() * bokehPalette.length)],
-        };
-      });
+      bokehOrbs = Array.from({ length: mobile ? 14 : 26 }, () => ({
+        x: pickSideX(),
+        y: Math.random() * height,
+        r: (mobile ? 22 : 30) + Math.random() * (mobile ? 44 : 76),
+        vx: (Math.random() - 0.5) * 6,
+        vy: -3 - Math.random() * 7,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 0.65,
+        alpha: 0.1 + Math.random() * 0.14,
+        sprite: bokehPalette[Math.floor(Math.random() * bokehPalette.length)],
+      }));
 
       const petalColors = [
         'rgba(222, 62, 118, 0.84)',
@@ -231,7 +226,7 @@ export default function RomanticAtmosphere({ started }) {
         m.x += (m.vx + Math.sin(t * 0.72 + m.phase) * m.sway * 0.25) * dt;
         if (m.y < -12) {
           m.y = height + 12;
-          m.x = Math.random() * width;
+          m.x = started ? pickSideX() : Math.random() * width;
         }
         if (m.x < -12) m.x = width + 12;
         if (m.x > width + 12) m.x = -12;

@@ -9,7 +9,7 @@ export const ROMANTIC_EMOJI_POOL = [
   '💖', '💕', '💘', '💝', '💋', '❤️',
 ];
 
-const KEYS = ['outerTitle', 'outerCaption', 'openButton', 'name', 'cardLove'];
+const KEYS = ['outerTitle', 'outerCaption', 'openButton', 'name', 'loveSub', 'cardLove'];
 
 function readPrevious() {
   try {

@@ -32,7 +32,25 @@ export default function App() {
   const flashDecayTimerRef = useRef(null);
 
   useEffect(() => {
+    // Try starting crackers sound immediately for gift-box background, and also
+    // unlock seamlessly on the very first user gesture anywhere on the screen
+    soundEngine.setSfxEnabled(true);
+    soundEngine.setSfxVolume(0.36);
+    soundEngine.start().catch(() => {});
+
+    const unlockAudio = () => {
+      soundEngine.start().catch(() => {});
+      soundEngine.setSfxEnabled(true);
+      soundEngine.setSfxVolume(0.36);
+    };
+    window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
+    window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+    window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
+
     return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
       if (flashDecayTimerRef.current) clearTimeout(flashDecayTimerRef.current);
     };
   }, []);
@@ -60,7 +78,7 @@ export default function App() {
     if (started) return;
     await soundEngine.start();
     soundEngine.setSfxEnabled(true);
-    soundEngine.setSfxVolume(0.86);
+    soundEngine.setSfxVolume(0.36);
 
     setOverlayLeaving(true);
     setStarted(true);
@@ -123,6 +141,7 @@ export default function App() {
         visible={titleVisible}
         animKey={celebrationKey}
         name={`${LOVED_ONE_NAME}...${emojis.name}`}
+        loveText={`I LOVE YOU PONDATIII...${emojis.loveSub}`}
       />
 
       {/* Rotating romantic New Year wishes with dual Heartbeat ECG (no timer) */}

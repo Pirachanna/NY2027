@@ -1,6 +1,6 @@
 // Wishes copied from Pirachanna/Advance-Birthday-Wishes-Alage
 // "Advance" removed and "Happy Birthday" renamed to "Happy New Year";
-// the 2 wishes containing "Alageswari" have been removed (58 wishes total).
+// the 2 wishes containing "Alageswari" have been removed (65 wishes total).
 
 export const FIRST_FIXED_WISH = 'Happy New Year Hermy Alagi';
 
@@ -57,6 +57,13 @@ export const MIDDLE_WISHES = [
   'Happy New Year Bablu Kutty',
   'Happy New Year Bommu Kutty',
   'Happy New Year Di En Alagu Bommu Kutty',
+  'Happy New Year Amulu Kutty Baby',
+  'Happy New Year Bablu Baby',
+  'Happy New Year Hermoine',
+  'Happy New Year Bommoiii',
+  'Happy New Year Di En Alagu Bablu Baby',
+  'Happy New Year Di En Alagu Hermoine',
+  'Happy New Year Di En Alagu Bommoiii',
 ];
 
 export const LAST_FIXED_WISHES = [
@@ -97,8 +104,8 @@ function saveSignature(signature) {
 }
 
 /**
- * Builds the 58-wish rotation with position 1 (#0) and the last 5 (#53–#57)
- * locked in exact order, and the 52 middle wishes shuffled freshly on every visit.
+ * Builds the 65-wish rotation with position 1 (#0) and the last 5 (#60–#64)
+ * locked in exact order, and the 59 middle wishes shuffled freshly on every visit.
  */
 export function buildShuffledWishes(rng = Math.random, previousSignature) {
   const prevSig = previousSignature ?? readPreviousSignature();

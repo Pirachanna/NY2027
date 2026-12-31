@@ -577,7 +577,7 @@ export default function FireworksCanvas({
             size: q.size,
             isHero: q.isHero,
             layer: q.layer || 'back',
-            silent: !started,
+            silent: false,
           });
           finaleQueue.splice(i, 1);
         }
@@ -623,12 +623,12 @@ export default function FireworksCanvas({
             autoLaunchTimer = rand(0.7, 1.38);
           }
         } else {
-          // Lively silent romantic fireworks flanking the GiftBox right from the start!
+          // Lively romantic fireworks & crackers sound flanking the GiftBox right from the start!
           launchRocket({
             size: rand(0.92, 1.18),
             layer: 'back',
             isHero: Math.random() < 0.25,
-            silent: true,
+            silent: false,
           });
           autoLaunchTimer = rand(1.05, 1.75);
         }

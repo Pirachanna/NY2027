@@ -14,10 +14,9 @@ export default function CoupleStage({
     background: `radial-gradient(ellipse 56% 46% at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.54) 0%, rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.14) 48%, rgba(0, 0, 0, 0) 78%)`,
   };
 
-  // Subtle colored rim-light glow wrapping softly around the couple's hair and shoulders during hero bursts
+  // Keep silhouette clean without central rim-light glow washing around the couple
   const rimLightStyle = {
-    opacity: visible ? Math.min(0.36, intensity * 0.34) : 0,
-    background: `radial-gradient(ellipse 46% 52% at 50% 60%, rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.26) 0%, rgba(255, 194, 220, 0.08) 48%, rgba(0, 0, 0, 0) 76%)`,
+    opacity: 0,
   };
 
   return (

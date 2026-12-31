@@ -22,9 +22,9 @@ export default function EntryOverlay({
     >
       <GiftBox
         eyebrow=""
-        title={`Oii En Alagu Chella Kuttiye..${outerTitleEmoji}`}
-        invitationText={`I Love You Di En Alagiyeee...${outerCaptionEmoji}`}
-        buttonLabel={`Open Pannu Prachu Bhuvana...${openEmoji}`}
+        title={`Oii En Alagu Pondatiyeee...${outerTitleEmoji}`}
+        invitationText={`I Love You Bhuvaneswariii...${outerCaptionEmoji}`}
+        buttonLabel={`Open Pannu Bhuvana Prachu...${openEmoji}`}
         hintText=""
         untyingText=""
         openingText=""

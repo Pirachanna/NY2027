@@ -130,8 +130,8 @@
 
 @media (orientation: landscape) {
   .ms-gift-backdrop-img {
-    transform-origin: 50% 100%;
-    transform: scale(1.26);
+    transform-origin: 50% 50%;
+    transform: none;
   }
 }
 
@@ -366,12 +366,12 @@
 }
 
 .ms-gift-box-slot {
-  margin: 3.1rem 0 0;
+  margin: 4.6rem 0 0;
 }
 
 @media (min-width: 640px) {
   .ms-gift-box-slot {
-    margin: 3.9rem 0 0;
+    margin: 5.8rem 0 0;
   }
 }
 
@@ -393,17 +393,17 @@
 .ms-gift-caption {
   margin: 0;
   font-family: var(--ms-font-display);
-  font-size: 1.46rem;
+  font-size: 1.48rem;
   font-style: italic;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.018em;
+  line-height: 1.28;
+  letter-spacing: 0.025em;
   text-wrap: balance;
-  color: #ffeeda;
+  color: #fff8ee;
   text-shadow:
-    0 2px 22px rgba(6, 3, 16, 0.98),
-    0 0 26px rgba(255, 214, 148, 0.36),
-    0 0 38px rgba(242, 134, 182, 0.26);
+    0 2px 20px rgba(6, 3, 16, 0.98),
+    0 0 28px rgba(255, 214, 148, 0.44),
+    0 0 42px rgba(242, 134, 182, 0.32);
   animation: msCaptionFade 0.4s ease;
 }
 
@@ -449,7 +449,7 @@
   }
 
   .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-box-slot {
-    margin: 2.9rem 0 0;
+    margin: 4rem 0 0;
   }
 
   .ms-gift-root:not(:has(.ms-reveal-stage)) .ms-gift-perspective {
@@ -531,14 +531,14 @@
     );
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  padding: 0.44rem 1.45rem 0.44rem 0.9rem;
+  padding: 0.46rem 1.7rem 0.46rem 0.9rem;
   font-family: var(--ms-font-display);
-  font-size: clamp(1rem, 3.8vw, 1.22rem);
+  font-size: clamp(1rem, 3.8vw, 1.24rem);
   font-style: italic;
   font-weight: 700;
   letter-spacing: 0.035em;
   color: #f8faff;
-  max-width: min(94vw, 28rem);
+  max-width: min(95vw, 34rem);
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
@@ -595,7 +595,8 @@
 }
 
 .p6-btn-heart--end {
-  margin-left: 0.08rem;
+  margin-left: 0.14rem;
+  margin-right: 0.18rem;
   animation-delay: 0.22s;
 }
 
@@ -1069,49 +1070,44 @@
   z-index: 3;
 }
 
-/* Refined Frosted Sapphire Jewel Seal (no competing dashed ring) */
+/* Single clean rose-gold circular medallion around PB logo on box front (no 2nd inner ring!) */
 .p6-face-medallion {
   position: absolute;
   left: 50%;
   top: 60%;
   z-index: 5;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 9px;
+  padding: 10px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 230, 200, 0.82);
+  border: 1.5px solid rgba(255, 228, 178, 0.88);
   background: radial-gradient(
-    circle at 32% 28%,
-    rgba(36, 72, 146, 0.95) 0%,
-    rgba(13, 29, 66, 0.96) 66%,
-    rgba(5, 11, 28, 0.99) 100%
+    circle at 34% 26%,
+    rgba(136, 30, 86, 0.96) 0%,
+    rgba(56, 12, 42, 0.97) 64%,
+    rgba(24, 4, 20, 0.99) 100%
   );
   box-shadow:
-    0 8px 22px rgba(3, 6, 15, 0.84),
-    0 0 20px rgba(245, 230, 200, 0.24),
-    inset 0 1px 0 rgba(255, 250, 240, 0.56),
-    inset 0 -3px 8px rgba(3, 6, 15, 0.72);
+    0 10px 26px rgba(12, 2, 14, 0.72),
+    0 0 26px rgba(255, 160, 198, 0.42),
+    inset 0 1px 6px rgba(255, 244, 218, 0.52);
   pointer-events: none;
 }
 
 .p6-medallion-ring {
-  position: absolute;
-  inset: 3.5px;
-  border-radius: 50%;
-  border: 1px solid rgba(196, 218, 255, 0.36);
-  pointer-events: none;
+  display: none !important;
 }
 
 .ms-pb-logo--box {
   position: relative;
   z-index: 1;
   filter:
-    drop-shadow(0 2px 5px rgba(3, 6, 15, 0.86))
-    drop-shadow(0 0 10px rgba(245, 230, 200, 0.36));
+    drop-shadow(0 2px 6px rgba(8, 2, 16, 0.9))
+    drop-shadow(0 0 12px rgba(255, 214, 152, 0.48));
 }
 
 @media (min-width: 640px) {
@@ -1744,151 +1740,8 @@
 
 
 /* =========================================================
-   NEW YEAR 2027 PALETTE HARMONIZATION
-   Matches the royal violet, midnight plum, magenta-rose &
-   champagne-gold New Year sky while keeping 100% of GitHub's
-   exact couture 3D GiftBox structure, bow, PB monogram & animations!
-   ========================================================= */
-
-.ms-gift-root {
-  background: radial-gradient(circle at 50% 48%, #34164a 0%, #170a2b 58%, #070312 100%) !important;
-}
-
-.ms-gift-backdrop {
-  background: #070312 !important;
-}
-
-.ms-gift-backdrop-scrim {
-  background:
-    radial-gradient(ellipse 68% 54% at 50% 48%, rgba(255, 200, 148, 0.1) 0%, rgba(168, 62, 134, 0.12) 44%, rgba(10, 4, 24, 0.38) 100%) !important;
-}
-
-.p6-box-back-halo {
-  background: radial-gradient(
-    circle,
-    rgba(255, 214, 152, 0.32) 0%,
-    rgba(222, 102, 168, 0.24) 36%,
-    rgba(96, 36, 138, 0.12) 64%,
-    transparent 80%
-  ) !important;
-}
-
-.ms-atmosphere-bloom--active {
-  background: radial-gradient(
-    54% 46% at 50% 48%,
-    rgba(255, 240, 200, 0.36) 0%,
-    rgba(242, 132, 184, 0.28) 38%,
-    rgba(92, 26, 112, 0.36) 72%,
-    transparent 100%
-  ) !important;
-}
-
-/* Deep royal midnight-plum & violet velvet box body matching the New Year sky */
-.p6-velvet-body {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(154, 72, 168, 0.42), transparent 62%),
-    linear-gradient(155deg, #3a1954 0%, #240f3b 52%, #110620 100%) !important;
-  box-shadow:
-    inset 0 0 28px rgba(10, 2, 20, 0.72),
-    inset 0 0 0 1px rgba(255, 224, 178, 0.2) !important;
-}
-
-/* Matching royal magenta-plum velvet lid */
-.p6-velvet-lid {
-  background:
-    radial-gradient(circle at 28% 22%, rgba(196, 86, 156, 0.48), transparent 62%),
-    linear-gradient(150deg, #521f64 0%, #341145 54%, #1b0729 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 232, 198, 0.42),
-    inset 0 0 22px rgba(18, 2, 28, 0.6) !important;
-}
-
-.p6-velvet-lid--top {
-  background:
-    radial-gradient(circle at 34% 28%, rgba(214, 102, 166, 0.5), transparent 62%),
-    linear-gradient(135deg, #5a226c 0%, #38124a 58%, #1d082b 100%) !important;
-}
-
-/* Warm champagne-gold & blush-pearl satin ribbons */
-.p6-satin-vertical {
-  background:
-    repeating-linear-gradient(45deg, rgba(255, 250, 230, 0.06) 0px, rgba(255, 250, 230, 0.06) 1px, transparent 1px, transparent 3px),
-    linear-gradient(90deg, #4b1d3d 0%, #cfa06c 14%, #fff3d6 50%, #d49f6c 86%, #411634 100%) !important;
-  box-shadow:
-    inset 1.5px 0 0 rgba(255, 246, 214, 0.52),
-    inset -1.5px 0 0 rgba(255, 246, 214, 0.52),
-    0 0 14px rgba(255, 214, 152, 0.22) !important;
-}
-
-.p6-satin-horizontal {
-  background:
-    repeating-linear-gradient(-45deg, rgba(255, 250, 230, 0.06) 0px, rgba(255, 250, 230, 0.06) 1px, transparent 1px, transparent 3px),
-    linear-gradient(180deg, #4b1d3d 0%, #cfa06c 14%, #fff3d6 50%, #d49f6c 86%, #411634 100%) !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 246, 214, 0.52),
-    inset 0 -1.5px 0 rgba(255, 246, 214, 0.52),
-    0 0 14px rgba(255, 214, 152, 0.22) !important;
-}
-
-/* Front box PB monogram medallion glowing in champagne-gold & pearl */
-.p6-face-medallion {
-  background: radial-gradient(circle at 36% 28%, rgba(86, 30, 74, 0.94) 0%, rgba(30, 10, 42, 0.96) 100%) !important;
-  border-color: rgba(255, 224, 168, 0.72) !important;
-  box-shadow:
-    0 8px 22px rgba(8, 2, 16, 0.65),
-    0 0 22px rgba(242, 168, 198, 0.28),
-    inset 0 1px 4px rgba(255, 242, 208, 0.42) !important;
-}
-
-/* Warm plum frosted Open button with PB monogram & champagne border */
-.ms-open-button {
-  background: linear-gradient(135deg, rgba(66, 22, 68, 0.72) 0%, rgba(28, 10, 44, 0.84) 100%) !important;
-  border-color: rgba(255, 224, 168, 0.58) !important;
-  color: #fff4df !important;
-  box-shadow:
-    0 14px 36px rgba(8, 2, 18, 0.58),
-    0 0 28px rgba(232, 120, 174, 0.22) !important;
-}
-
-.ms-open-button:hover {
-  background: linear-gradient(135deg, rgba(102, 32, 88, 0.82) 0%, rgba(46, 16, 62, 0.9) 100%) !important;
-  border-color: rgba(255, 236, 190, 0.92) !important;
-  box-shadow:
-    0 18px 42px rgba(8, 2, 18, 0.64),
-    0 0 38px rgba(242, 152, 188, 0.38) !important;
-}
-
-.ms-open-button-seal {
-  background: radial-gradient(circle at 36% 28%, rgba(92, 32, 80, 0.92), rgba(34, 12, 48, 0.96)) !important;
-  border-color: rgba(255, 226, 172, 0.72) !important;
-}
-
-.p6-btn-heart-svg {
-  fill: #f7c2d6 !important;
-}
-
-.ms-box-interior-cavity--lit {
-  background: radial-gradient(circle at 50% 48%, #fffdf4 0%, #ffd992 34%, #cf6d9e 70%, #1c0829 100%) !important;
-}
-
-.ms-box-magic-beam--active {
-  background: radial-gradient(
-    ellipse 56% 74% at 50% 78%,
-    rgba(255, 246, 214, 0.68) 0%,
-    rgba(242, 152, 192, 0.34) 40%,
-    transparent 76%
-  ) !important;
-}
-
-.ms-rising-seal-card {
-  background: linear-gradient(160deg, rgba(64, 22, 68, 0.88) 0%, rgba(28, 10, 44, 0.94) 100%) !important;
-  border-color: rgba(255, 224, 168, 0.68) !important;
-}
-
-
-/* =========================================================
-   TRANSPARENT ROOT SO LIVE FIREWORKS SKY EXPLODES BEHIND
-   THE GIFT BOX + WARM CHAMPAGNE-GOLD/ROSE-GOLD TRIM (NO SILVER!)
+   COUTURE ROMANTIC RUBY-VELVET & ROSE-GOLD KEEPSAKE CASKET
+   Unified clean theme (replaces conflicting legacy overrides)
    ========================================================= */
 
 .ms-gift-root {
@@ -1899,138 +1752,484 @@
   display: none !important;
 }
 
-/* Re-tint ALL silver metallic edges, moldings, corner flourishes, filigree & flanges to warm champagne-gold & blush-rose */
+/* Radiant glowing rose-champagne heart aura behind the gift box */
+.p6-box-back-halo {
+  width: 440px;
+  height: 340px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 198, 178, 0.34) 0%,
+    rgba(226, 72, 138, 0.28) 38%,
+    rgba(116, 26, 108, 0.16) 66%,
+    transparent 82%
+  ) !important;
+  filter: blur(36px);
+  animation: p6AuraPulse 4.6s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .p6-box-back-halo {
+    width: 580px;
+    height: 410px;
+  }
+}
+
+.p6-box-heart-aura {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 300px;
+  height: 274px;
+  transform: translate(-50%, -52%);
+  z-index: 2;
+  opacity: 0.48;
+  filter: drop-shadow(0 0 18px rgba(255, 158, 194, 0.56))
+    drop-shadow(0 0 34px rgba(255, 214, 152, 0.34));
+  animation: p6HeartAuraFloat 5.4s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .p6-box-heart-aura {
+    width: 390px;
+    height: 355px;
+  }
+}
+
+.p6-aura-heart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.p6-orbit-ring {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 280px;
+  height: 120px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 224, 178, 0.28);
+  box-shadow: 0 0 24px rgba(255, 178, 206, 0.16);
+  z-index: 2;
+  animation: p6OrbitPulse 6.8s ease-in-out infinite alternate;
+}
+
+@media (min-width: 640px) {
+  .p6-orbit-ring {
+    width: 380px;
+    height: 150px;
+  }
+}
+
+@keyframes p6AuraPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -48%) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -48%) scale(1.06);
+  }
+}
+
+@keyframes p6HeartAuraFloat {
+  0%, 100% {
+    opacity: 0.34;
+    transform: translate(-50%, -52%) scale(0.96);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate(-50%, -54%) scale(1.03);
+  }
+}
+
+@keyframes p6OrbitPulse {
+  0% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) rotate(-9deg) scale(0.97);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(-5deg) scale(1.04);
+  }
+}
+
+.ms-atmosphere-bloom--active {
+  background: radial-gradient(
+    54% 46% at 50% 48%,
+    rgba(255, 244, 214, 0.42) 0%,
+    rgba(246, 126, 182, 0.32) 38%,
+    rgba(116, 22, 88, 0.36) 72%,
+    transparent 100%
+  ) !important;
+}
+
+/* Sumptuous Royal Ruby-Wine & Quilted Rose-Velvet Keepsake Body */
+.p6-velvet-body {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 220, 188, 0.045) 0px,
+      rgba(255, 220, 188, 0.045) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 220, 188, 0.045) 0px,
+      rgba(255, 220, 188, 0.045) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 30% 22%, rgba(214, 62, 126, 0.48), transparent 60%),
+    radial-gradient(circle at 78% 84%, rgba(255, 206, 152, 0.14), transparent 58%),
+    linear-gradient(155deg, #62153e 0%, #3a0b2a 52%, #180316 100%) !important;
+  border-color: rgba(255, 220, 174, 0.52) !important;
+  box-shadow:
+    inset 0 0 28px rgba(18, 2, 16, 0.72),
+    inset 0 0 0 1px rgba(255, 228, 186, 0.24) !important;
+}
+
+/* Arched Royal Rose-Gold Filigree Panel Molding */
 .p6-face-molding {
-  border-color: rgba(246, 212, 152, 0.42) !important;
-  box-shadow: inset 0 0 12px rgba(255, 212, 152, 0.14) !important;
+  border-radius: 36px 36px 6px 6px;
+  border-color: rgba(255, 222, 168, 0.54) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(28, 4, 22, 0.48),
+    inset 0 0 0 5px rgba(255, 194, 214, 0.24),
+    inset 0 0 18px rgba(255, 206, 162, 0.18) !important;
 }
 
 .p6-corner-flourish {
-  border-color: rgba(248, 216, 158, 0.62) !important;
+  width: 13px;
+  height: 13px;
+  border-color: rgba(255, 226, 172, 0.85) !important;
+  box-shadow: 0 0 8px rgba(255, 210, 156, 0.26);
 }
 
 .p6-box-foot-trim {
-  background: linear-gradient(90deg, rgba(196, 146, 82, 0.35), rgba(255, 232, 178, 0.88), rgba(242, 176, 198, 0.58), rgba(196, 146, 82, 0.35)) !important;
-  box-shadow: 0 0 10px rgba(255, 218, 152, 0.34) !important;
+  height: 5.5px;
+  background: linear-gradient(
+    90deg,
+    #682848 0%,
+    #e0a47c 18%,
+    #fff4dc 42%,
+    #ffd5e3 54%,
+    #fff4dc 64%,
+    #d69474 84%,
+    #5a203e 100%
+  ) !important;
+  box-shadow:
+    0 -2px 10px rgba(16, 2, 14, 0.7),
+    0 0 12px rgba(255, 216, 160, 0.42) !important;
 }
 
 .ms-box-inner-rim {
-  border-color: rgba(248, 216, 160, 0.42) !important;
+  border-top: 2px solid rgba(255, 224, 174, 0.78) !important;
+}
+
+/* Velvet Wine-Rose Lid with Champagne Satin Glow */
+.p6-velvet-lid {
+  background:
+    radial-gradient(circle at 26% 18%, rgba(232, 82, 142, 0.54), transparent 60%),
+    linear-gradient(150deg, #7a1c4c 0%, #4b0f32 54%, #22051b 100%) !important;
+  border-color: rgba(255, 222, 176, 0.58) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 206, 0.52),
+    inset 0 0 22px rgba(22, 2, 18, 0.56) !important;
+}
+
+.p6-velvet-lid--top {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 226, 198, 0.05) 0px,
+      rgba(255, 226, 198, 0.05) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    radial-gradient(circle at 34% 28%, rgba(242, 102, 158, 0.56), transparent 60%),
+    linear-gradient(135deg, #862054 0%, #521238 58%, #24061d 100%) !important;
 }
 
 .p6-lid-pearl-flange {
-  background: linear-gradient(90deg, rgba(186, 134, 74, 0.4), rgba(255, 236, 186, 0.92), rgba(246, 178, 200, 0.64), rgba(186, 134, 74, 0.4)) !important;
-  box-shadow: 0 1px 10px rgba(255, 218, 152, 0.42) !important;
+  height: 4.5px;
+  background: linear-gradient(
+    90deg,
+    #70284b 0%,
+    #e8b088 20%,
+    #fff5df 44%,
+    #ffd7e5 54%,
+    #fff5df 66%,
+    #dc9878 84%,
+    #5f203f 100%
+  ) !important;
+  box-shadow: 0 1px 12px rgba(255, 218, 162, 0.52) !important;
 }
 
 .p6-lid-top-border {
-  border-color: rgba(248, 218, 162, 0.5) !important;
+  border-radius: 10px;
+  border-color: rgba(255, 224, 172, 0.58) !important;
 }
 
 .p6-lid-top-filigree {
-  border-color: rgba(244, 196, 178, 0.36) !important;
+  border-radius: 7px;
+  border-color: rgba(255, 194, 218, 0.44) !important;
 }
 
-.p6-medallion-ring {
-  border-color: rgba(255, 224, 168, 0.78) !important;
-  box-shadow: 0 0 14px rgba(255, 212, 152, 0.32) !important;
-}
-
-.p6-btn-inner-frame {
-  border-color: rgba(255, 224, 168, 0.38) !important;
-}
-
-/* Final sweep: convert remaining silver clasp & gem symbol + button sheen to warm champagne-gold & blush-rose */
+/* Rose-Gold & Ruby-Diamond Lid Clasp */
 .p6-lid-clasp {
-  background: linear-gradient(180deg, #fff6e0 0%, #ecc48a 46%, #b86e86 100%) !important;
-  border-color: rgba(255, 232, 186, 0.8) !important;
-  box-shadow: 0 4px 12px rgba(18, 4, 24, 0.58), 0 0 12px rgba(255, 214, 152, 0.34) !important;
+  width: 30px;
+  height: 20px;
+  border-radius: 8px 8px 14px 14px;
+  background: linear-gradient(180deg, #fff8e8 0%, #f5cfa2 48%, #d47296 100%) !important;
+  border-color: rgba(255, 238, 200, 0.92) !important;
+  box-shadow:
+    0 4px 14px rgba(20, 2, 16, 0.65),
+    0 0 16px rgba(255, 184, 210, 0.46) !important;
 }
 
 .p6-lid-clasp-gem {
-  background: radial-gradient(circle at 34% 28%, #fffdf6 0%, #ffdfaf 42%, #e894b6 76%, #6e264c 100%) !important;
-  box-shadow: 0 0 10px rgba(255, 214, 152, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 32% 28%, #fffdf8 0%, #ffcbd8 36%, #e83b7a 74%, #6a0930 100%) !important;
+  box-shadow:
+    0 0 12px rgba(255, 128, 176, 0.85),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
 }
 
-.ms-open-button::after {
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 232, 192, 0.24) 50%, transparent 80%) !important;
-}
-
-/* Replace ALL remaining blue lid underside, plinth, bottom & interior cavity glow with matching royal plum & champagne-rose gold! */
 .ms-lid-face--underside {
-  background: radial-gradient(circle at 50% 56%, #5c2266 0%, #341042 62%, #180624 100%) !important;
-  border-color: rgba(248, 218, 162, 0.52) !important;
-  box-shadow: inset 0 0 36px rgba(14, 2, 22, 0.72), inset 0 0 0 1px rgba(255, 224, 174, 0.22) !important;
+  background: radial-gradient(circle at 50% 56%, #7c1f50 0%, #440e2d 62%, #1d0416 100%) !important;
+  border-color: rgba(255, 222, 172, 0.56) !important;
+  box-shadow: inset 0 0 36px rgba(18, 2, 16, 0.72), inset 0 0 0 1px rgba(255, 224, 174, 0.24) !important;
 }
 
 .ms-box-face--bottom {
-  background: #0d0418 !important;
+  background: #140312 !important;
 }
 
 .p6-plinth-skirt {
-  background: radial-gradient(circle at 50% 50%, #3b1750 0%, #140724 78%) !important;
-  border-color: rgba(248, 216, 158, 0.48) !important;
-  box-shadow: 0 0 36px rgba(12, 3, 22, 0.92) !important;
+  background: radial-gradient(circle at 50% 50%, #581538 0%, #1c0519 78%) !important;
+  border-color: rgba(255, 220, 168, 0.56) !important;
+  box-shadow: 0 0 42px rgba(226, 78, 138, 0.28), 0 0 28px rgba(14, 2, 12, 0.92) !important;
 }
 
 .ms-box-interior-cavity {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 238, 198, 0.62) 0%,
-    rgba(164, 58, 128, 0.85) 56%,
-    #1c072b 100%
+    rgba(255, 240, 206, 0.72) 0%,
+    rgba(214, 72, 134, 0.88) 56%,
+    #24061e 100%
   ) !important;
-  border-color: rgba(248, 218, 162, 0.62) !important;
-  box-shadow: inset 0 0 38px rgba(16, 2, 24, 0.86) !important;
+  border-color: rgba(255, 224, 172, 0.68) !important;
 }
 
 .ms-box-interior-cavity--lit {
   background: radial-gradient(
     circle at 50% 48%,
-    #fffef6 0%,
-    #ffdfa0 30%,
-    #dc78ab 66%,
-    #280a36 100%
+    #fffef8 0%,
+    #ffe3ad 28%,
+    #f078ac 66%,
+    #340826 100%
   ) !important;
   box-shadow:
-    inset 0 0 36px rgba(255, 248, 224, 0.96),
-    0 0 82px rgba(255, 218, 152, 0.62),
-    0 0 130px rgba(228, 108, 168, 0.52) !important;
+    inset 0 0 38px rgba(255, 250, 232, 0.98),
+    0 0 90px rgba(255, 218, 152, 0.68),
+    0 0 140px rgba(242, 102, 164, 0.58) !important;
 }
 
-/* Match opening GiftBox & aura to the deep midnight-blue / royal indigo-violet / subtle magenta inside palette */
-.p6-box-back-halo {
+/* Rose-Champagne & Pearl Satin Ribbons */
+.p6-satin-vertical {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 252, 242, 0.08) 0px, rgba(255, 252, 242, 0.08) 1px, transparent 1px, transparent 3px),
+    linear-gradient(90deg, #64163e 0%, #eca2a8 15%, #fff6ec 50%, #e49aa8 85%, #551034 100%) !important;
+  box-shadow:
+    inset 1.5px 0 0 rgba(255, 246, 224, 0.64),
+    inset -1.5px 0 0 rgba(255, 246, 224, 0.64),
+    0 0 16px rgba(255, 198, 214, 0.34) !important;
+}
+
+.p6-satin-horizontal {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 252, 242, 0.08) 0px, rgba(255, 252, 242, 0.08) 1px, transparent 1px, transparent 3px),
+    linear-gradient(180deg, #64163e 0%, #eca2a8 15%, #fff6ec 50%, #e49aa8 85%, #551034 100%) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 246, 224, 0.64),
+    inset 0 -1.5px 0 rgba(255, 246, 224, 0.64),
+    0 0 16px rgba(255, 198, 214, 0.34) !important;
+}
+
+/* Layered 4-Loop Plush Couture Bow Wings */
+.ms-bow-loop--back-left {
+  right: 14px;
+  bottom: 14px;
+  width: 112px;
+  height: 62px;
+  transform-origin: 96% 72%;
+  transform: rotateZ(24deg) rotateY(-12deg) translateZ(1px) scale(0.92);
+  opacity: 0.92;
+}
+
+.ms-bow-loop--back-right {
+  left: 14px;
+  bottom: 14px;
+  width: 112px;
+  height: 62px;
+  transform-origin: 4% 72%;
+  transform: rotateZ(-24deg) rotateY(12deg) translateZ(1px) scale(0.92);
+  opacity: 0.92;
+}
+
+.ms-bow-untied .ms-bow-loop--back-left {
+  transform: translateX(-86px) translateY(-48px) rotateZ(-14deg) scale(0.84);
+  opacity: 0;
+}
+
+.ms-bow-untied .ms-bow-loop--back-right {
+  transform: translateX(86px) translateY(-48px) rotateZ(14deg) scale(0.84);
+  opacity: 0;
+}
+
+@media (max-width: 639px) {
+  .ms-bow-loop--back-left {
+    right: 10px;
+    bottom: 10px;
+    width: 84px;
+    height: 46px;
+  }
+
+  .ms-bow-loop--back-right {
+    left: 10px;
+    bottom: 10px;
+    width: 84px;
+    height: 46px;
+  }
+}
+
+/* Single clean circular medallion around PB logo on front face (2nd inner ring removed!) */
+.p6-face-medallion {
+  border-radius: 50% !important;
   background: radial-gradient(
-    circle,
-    rgba(255, 206, 152, 0.24) 0%,
-    rgba(164, 72, 168, 0.24) 36%,
-    rgba(56, 32, 128, 0.16) 64%,
-    transparent 80%
+    circle at 34% 26%,
+    rgba(136, 30, 86, 0.96) 0%,
+    rgba(56, 12, 42, 0.97) 64%,
+    rgba(24, 4, 20, 0.99) 100%
+  ) !important;
+  border: 1.5px solid rgba(255, 228, 178, 0.88) !important;
+  box-shadow:
+    0 10px 26px rgba(12, 2, 14, 0.72),
+    0 0 26px rgba(255, 160, 198, 0.42),
+    inset 0 1px 6px rgba(255, 244, 218, 0.52) !important;
+  padding: 10px !important;
+}
+
+.p6-medallion-ring {
+  display: none !important;
+}
+
+/* Remodeled Romantic Velvet-Wine & Rose-Gold Open Ribbon Button */
+.ms-open-button {
+  border-radius: 999px !important;
+  padding: 0.54rem 1.9rem 0.54rem 0.9rem !important;
+  max-width: min(95vw, 36rem) !important;
+  background:
+    radial-gradient(120% 140% at 18% 50%, rgba(238, 92, 152, 0.42) 0%, transparent 56%),
+    linear-gradient(135deg, rgba(110, 24, 72, 0.88) 0%, rgba(56, 12, 46, 0.92) 55%, rgba(28, 6, 30, 0.96) 100%) !important;
+  border: 1.5px solid rgba(255, 226, 178, 0.78) !important;
+  color: #fff8ee !important;
+  box-shadow:
+    0 16px 40px rgba(12, 2, 18, 0.68),
+    0 0 34px rgba(244, 118, 176, 0.36),
+    0 0 14px rgba(255, 222, 168, 0.24),
+    inset 0 1px 0 rgba(255, 248, 232, 0.58) !important;
+  animation: p6ButtonBreath 3.4s ease-in-out infinite;
+}
+
+@keyframes p6ButtonBreath {
+  0%, 100% {
+    box-shadow:
+      0 16px 40px rgba(12, 2, 18, 0.68),
+      0 0 30px rgba(244, 118, 176, 0.32),
+      0 0 12px rgba(255, 222, 168, 0.22),
+      inset 0 1px 0 rgba(255, 248, 232, 0.58);
+  }
+  50% {
+    box-shadow:
+      0 18px 46px rgba(12, 2, 18, 0.74),
+      0 0 46px rgba(255, 138, 190, 0.54),
+      0 0 22px rgba(255, 228, 174, 0.4),
+      inset 0 1px 0 rgba(255, 252, 240, 0.74);
+  }
+}
+
+.ms-open-button:hover {
+  background:
+    radial-gradient(120% 140% at 18% 50%, rgba(255, 118, 174, 0.52) 0%, transparent 56%),
+    linear-gradient(135deg, rgba(142, 34, 92, 0.92) 0%, rgba(76, 18, 58, 0.95) 55%, rgba(36, 8, 36, 0.98) 100%) !important;
+  border-color: rgba(255, 242, 206, 0.98) !important;
+  box-shadow:
+    0 20px 48px rgba(12, 2, 18, 0.76),
+    0 0 48px rgba(255, 144, 196, 0.58),
+    0 0 24px rgba(255, 232, 182, 0.44) !important;
+}
+
+@media (max-width: 460px) {
+  .ms-open-button {
+    gap: 0.42rem !important;
+    padding: 0.44rem 1.35rem 0.44rem 0.65rem !important;
+    font-size: clamp(0.84rem, 3.7vw, 0.98rem) !important;
+  }
+}
+
+.p6-btn-inner-frame {
+  border-radius: 999px !important;
+  border-color: rgba(255, 224, 174, 0.42) !important;
+}
+
+.ms-open-button::after {
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 236, 202, 0.34) 50%, transparent 80%) !important;
+}
+
+.ms-open-button-seal {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.p6-btn-heart-svg {
+  fill: #ffbdd6 !important;
+}
+
+.ms-box-magic-beam--active {
+  background: radial-gradient(
+    ellipse 56% 74% at 50% 78%,
+    rgba(255, 248, 222, 0.76) 0%,
+    rgba(250, 140, 192, 0.42) 40%,
+    transparent 76%
   ) !important;
 }
 
-.p6-velvet-body {
-  background:
-    radial-gradient(circle at 30% 24%, rgba(108, 62, 168, 0.44), transparent 62%),
-    linear-gradient(155deg, #27154d 0%, #170b34 52%, #0a041a 100%) !important;
+.ms-rising-seal-card {
+  background: linear-gradient(160deg, rgba(108, 24, 72, 0.9) 0%, rgba(42, 10, 38, 0.96) 100%) !important;
+  border-color: rgba(255, 226, 176, 0.76) !important;
+  box-shadow:
+    0 24px 64px rgba(10, 2, 16, 0.88),
+    0 0 58px rgba(255, 218, 164, 0.32),
+    0 0 74px rgba(238, 102, 168, 0.4),
+    inset 0 1px 0 rgba(255, 250, 240, 0.62) !important;
 }
 
-.p6-velvet-lid {
-  background:
-    radial-gradient(circle at 28% 22%, rgba(164, 72, 164, 0.46), transparent 62%),
-    linear-gradient(150deg, #3f1a5d 0%, #260e40 54%, #130624 100%) !important;
-}
-
-.p6-velvet-lid--top {
-  background:
-    radial-gradient(circle at 34% 28%, rgba(182, 86, 174, 0.48), transparent 62%),
-    linear-gradient(135deg, #471d66 0%, #290f44 58%, #140626 100%) !important;
-}
-
-.ms-lid-face--underside {
-  background: radial-gradient(circle at 50% 56%, #451b5f 0%, #260e3e 62%, #110522 100%) !important;
-}
-
-.ms-open-button {
-  background: linear-gradient(135deg, rgba(46, 20, 68, 0.76) 0%, rgba(18, 9, 40, 0.88) 100%) !important;
+.ms-pedestal-shadow--lit {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 222, 170, 0.42),
+    rgba(232, 92, 152, 0.4) 54%,
+    transparent 82%
+  ) !important;
 }

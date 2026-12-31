@@ -15,7 +15,7 @@ export class SoundEngine {
     this.initialized = false;
     this.isPlaying = false;
     this.sfxEnabled = true;
-    this.sfxVolume = 0.86;
+    this.sfxVolume = 0.36;
     this.lastBurstTime = 0;
   }
 
@@ -26,16 +26,16 @@ export class SoundEngine {
 
     this.ctx = new AudioCtx();
 
-    // Soft mastering compressor so dense bursts stay punchy & realistic without clipping
+    // Smooth mastering compressor & limiter so overlapping bursts stay at a comfortable normal level
     this.compressor = this.ctx.createDynamicsCompressor();
-    this.compressor.threshold.value = -14;
-    this.compressor.knee.value = 18;
-    this.compressor.ratio.value = 4.5;
-    this.compressor.attack.value = 0.008;
-    this.compressor.release.value = 0.22;
+    this.compressor.threshold.value = -20;
+    this.compressor.knee.value = 16;
+    this.compressor.ratio.value = 6.0;
+    this.compressor.attack.value = 0.006;
+    this.compressor.release.value = 0.24;
 
     this.masterGain = this.ctx.createGain();
-    this.masterGain.gain.value = 0.94;
+    this.masterGain.gain.value = 0.55;
 
     this.sfxGain = this.ctx.createGain();
     this.sfxGain.gain.value = this.sfxEnabled ? this.sfxVolume : 0;
@@ -207,7 +207,8 @@ export class SoundEngine {
   playFireworkExplosion(normX = 0.5, size = 1.0, shellType = 'chrysanthemum', isHero = false) {
     if (!this.ctx || !this.sfxEnabled || this.ctx.state !== 'running') return;
     const now = this.ctx.currentTime;
-    if (now - this.lastBurstTime < 0.05 && !isHero) return;
+    // Throttle rapid overlapping explosions so crackers never get too loud or noisy
+    if (now - this.lastBurstTime < (isHero ? 0.14 : 0.24)) return;
     this.lastBurstTime = now;
 
     const clampedSize = Math.max(0.55, Math.min(1.55, size));
@@ -228,7 +229,7 @@ export class SoundEngine {
     thump.frequency.exponentialRampToValueAtTime(28, now + 0.44 * clampedSize);
 
     const thumpGain = this.ctx.createGain();
-    const tVol = (isHero ? 0.54 : 0.34) * clampedSize;
+    const tVol = (isHero ? 0.28 : 0.18) * clampedSize;
     thumpGain.gain.setValueAtTime(0.0001, now);
     thumpGain.gain.linearRampToValueAtTime(tVol, now + 0.008);
     thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52 * clampedSize);
@@ -248,7 +249,7 @@ export class SoundEngine {
 
     const crackGain = this.ctx.createGain();
     crackGain.gain.setValueAtTime(0.0001, now);
-    crackGain.gain.linearRampToValueAtTime((isHero ? 0.42 : 0.26) * clampedSize, now + 0.005);
+    crackGain.gain.linearRampToValueAtTime((isHero ? 0.22 : 0.14) * clampedSize, now + 0.005);
     crackGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22 * clampedSize);
 
     crack.connect(crackFilter);
@@ -266,7 +267,7 @@ export class SoundEngine {
 
     const boomGain = this.ctx.createGain();
     boomGain.gain.setValueAtTime(0.0001, now);
-    boomGain.gain.linearRampToValueAtTime((isHero ? 0.4 : 0.25) * clampedSize, now + 0.025);
+    boomGain.gain.linearRampToValueAtTime((isHero ? 0.2 : 0.13) * clampedSize, now + 0.025);
     boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.95 * clampedSize);
 
     boom.connect(boomFilter);
@@ -274,11 +275,11 @@ export class SoundEngine {
     boomGain.connect(panner);
     boom.start(now, Math.random() * 2.0, 2.1 * clampedSize);
 
-    // 4. Crisp sparkling cracker pops tail
+    // 4. Gentle sparkling cracker pops tail
     const crackleCount =
       shellType === 'willow' || shellType === 'strobe' || isHero
-        ? Math.floor(11 + clampedSize * 7)
-        : Math.floor(5 + Math.random() * 5);
+        ? Math.floor(6 + clampedSize * 3)
+        : Math.floor(3 + Math.random() * 3);
 
     for (let i = 0; i < crackleCount; i++) {
       const delay = 0.14 + Math.random() * 1.05 * clampedSize;

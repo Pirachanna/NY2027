@@ -52,51 +52,136 @@ function MinimalChevron({ direction }) {
   );
 }
 
+function BannerCrownHeart() {
+  return (
+    <div className="ny-banner-crest" aria-hidden="true">
+      <svg viewBox="0 0 88 22" className="ny-banner-crest-svg">
+        <defs>
+          <linearGradient id="ny-bc-line" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stopColor="#ffe4b5" stopOpacity="0" />
+            <stop offset="50%" stopColor="#fff7e6" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#ffbad3" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="ny-bc-heart" x1="12%" y1="0%" x2="88%" y2="100%">
+            <stop offset="0%" stopColor="#fffdf9" />
+            <stop offset="46%" stopColor="#ffd8a2" />
+            <stop offset="100%" stopColor="#f76fa5" />
+          </linearGradient>
+        </defs>
+        <path d="M2 12 C18 12, 26 4, 34 11" fill="none" stroke="url(#ny-bc-line)" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M86 12 C70 12, 62 4, 54 11" fill="none" stroke="url(#ny-bc-line)" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="26" cy="11" r="1.4" fill="#ffe6bc" />
+        <circle cx="62" cy="11" r="1.4" fill="#ffbdd7" />
+        <path
+          d="M44 19.5 C44 19.5, 35 13.5, 35 7.6 C35 4.4, 37.5 2.2, 40.3 2.2 C42 2.2, 43.3 3.2, 44 4.8 C44.7 3.2, 46 2.2, 47.7 2.2 C50.5 2.2, 53 4.4, 53 7.6 C53 13.5, 44 19.5, 44 19.5 Z"
+          fill="url(#ny-bc-heart)"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function BannerSideSwirl({ side }) {
+  return (
+    <svg
+      viewBox="0 0 24 22"
+      className={`ny-banner-swirl ny-banner-swirl--${side}`}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 20.2 C12 20.2, 2.2 13.7, 2.2 7.2 C2.2 3.8, 4.8 1.5, 7.9 1.5 C9.8 1.5, 11.4 2.5, 12 4.1 C12.6 2.5, 14.2 1.5, 16.1 1.5 C19.2 1.5, 21.8 3.8, 21.8 7.2 C21.8 13.7, 12 20.2, 12 20.2 Z"
+        fill="currentColor"
+        opacity="0.92"
+      />
+    </svg>
+  );
+}
+
 /**
- * Pure uninterrupted full-width Heartbeat ECG Horizon (no buttons on it,
- * no faint centerline through the bends) with a sculpted glowing heart crest.
+ * Standalone floating Heartbeat ECG Horizon — COMPLETELY SEPARATED from the wish bar
+ * with 100% transparent background, ZERO box, ZERO card, ZERO blur container.
+ * Uses continuous inline SVG paths (exact shared y=24 baseline inside viewBox height 48)
+ * so the ECG line is 100% seamlessly joined with ZERO gaps/breaks at EVERY resolution!
  */
-function HeartbeatHorizon({ pulseKey }) {
+function HeartbeatHorizon({ pulseKey, visible, activeHue }) {
   const heartWaveform =
     'M0 24H12C7 17 11 9 19 9C23.5 9 27 12 28 16.5C29 12 32.5 9 37 9C45 9 49 17 44 24C40 30.5 32 37 28 40C24 37 16 30.5 12 24M44 24H56';
 
+  // 3 seamless joined heartbeat beats across 0..288 on exact vertical center y=24 (of 48)
+  const wingPath =
+    'M0 24H28L33 19L38 30L45 8L52 32L57 24H124L129 19L134 30L141 8L148 32L153 24H220L225 19L230 30L237 8L244 32L249 24H288';
+
   return (
-    <div className="ny-horizon" aria-hidden="true">
-      <div className="ny-horizon-wing ny-horizon-wing--left">
-        <span className="ny-horizon-ecg-base" />
-        <span className="ny-horizon-ecg-pulse" />
-      </div>
-
-      <div className="ny-horizon-crest">
-        <span className="ny-crest-halo" />
-        <div className="ny-crest-sparks" key={pulseKey}>
-          {CREST_SPARKS.map((sp, idx) => (
-            <span
-              key={idx}
-              className="ny-crest-spark"
-              style={{
-                width: `${sp.size}px`,
-                height: `${sp.size}px`,
-                '--sx': sp.x,
-                '--sy': sp.y,
-                '--sd': sp.delay,
-              }}
+    <div
+      className={`ny-standalone-ecg ${visible ? 'is-visible' : ''}`}
+      aria-hidden="true"
+      style={{
+        '--ny-wish-hue': `${activeHue}`,
+        '--ny-wish-accent': `hsl(${activeHue} 94% 86%)`,
+        '--ny-wish-glow': `hsla(${activeHue}, 92%, 72%, 0.9)`,
+        '--ny-breath-ms': `${ROTATION_MS}ms`,
+      }}
+    >
+      <div className="ny-horizon">
+        <div className="ny-horizon-wing ny-horizon-wing--left">
+          <svg
+            className="ny-horizon-wing-svg"
+            viewBox="0 0 288 48"
+            preserveAspectRatio="none"
+          >
+            <path className="ny-horizon-ecg-echo-svg" d={wingPath} vectorEffect="non-scaling-stroke" />
+            <path className="ny-horizon-ecg-base-svg" d={wingPath} vectorEffect="non-scaling-stroke" />
+            <path
+              className="ny-horizon-ecg-pulse-svg"
+              d={wingPath}
+              pathLength="100"
+              vectorEffect="non-scaling-stroke"
             />
-          ))}
+          </svg>
         </div>
-        <svg className="ny-horizon-heart" viewBox="0 0 56 48" preserveAspectRatio="xMidYMid meet">
-          <path className="ny-horizon-heart-base" d={heartWaveform} pathLength="100" />
-          <path className="ny-horizon-heart-trace" d={heartWaveform} pathLength="100" />
-        </svg>
-      </div>
 
-      <div className="ny-horizon-wing ny-horizon-wing--right">
-        <span className="ny-horizon-ecg-base" />
-        <span className="ny-horizon-ecg-pulse" />
-      </div>
+        <div className="ny-horizon-crest">
+          <div className="ny-crest-sparks" key={pulseKey}>
+            {CREST_SPARKS.map((sp, idx) => (
+              <span
+                key={idx}
+                className="ny-crest-spark"
+                style={{
+                  width: `${sp.size}px`,
+                  height: `${sp.size}px`,
+                  '--sx': sp.x,
+                  '--sy': sp.y,
+                  '--sd': sp.delay,
+                }}
+              />
+            ))}
+          </div>
+          <svg className="ny-horizon-heart" viewBox="0 0 56 48" preserveAspectRatio="xMidYMid meet">
+            <path className="ny-horizon-heart-echo" d={heartWaveform} pathLength="100" vectorEffect="non-scaling-stroke" />
+            <path className="ny-horizon-heart-base" d={heartWaveform} pathLength="100" vectorEffect="non-scaling-stroke" />
+            <path className="ny-horizon-heart-trace" d={heartWaveform} pathLength="100" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
 
-      {/* Silent hypnotic 4.5s liquid-gold breath synced to wish changes (no timer text) */}
-      <span className="ny-horizon-breath" key={`breath-${pulseKey}`} />
+        <div className="ny-horizon-wing ny-horizon-wing--right">
+          <svg
+            className="ny-horizon-wing-svg"
+            viewBox="0 0 288 48"
+            preserveAspectRatio="none"
+          >
+            <path className="ny-horizon-ecg-echo-svg" d={wingPath} vectorEffect="non-scaling-stroke" />
+            <path className="ny-horizon-ecg-base-svg" d={wingPath} vectorEffect="non-scaling-stroke" />
+            <path
+              className="ny-horizon-ecg-pulse-svg ny-horizon-ecg-pulse-svg--out"
+              d={wingPath}
+              pathLength="100"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+
+        <span className="ny-horizon-breath" key={`breath-${pulseKey}`} />
+      </div>
     </div>
   );
 }
@@ -194,87 +279,86 @@ export default function NewYearWishes({ visible = false }) {
   const activeHue = WISH_ACCENT_HUES[messageIndex % WISH_ACCENT_HUES.length];
 
   return (
-    <section
-      className={`ny-wish-dock ny-verse-stage ${visible ? 'is-visible' : ''}`}
-      aria-label="Romantic New Year 2027 wishes"
-      onClick={(e) => e.stopPropagation()}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      style={{
-        '--ny-wish-hue': `${activeHue}`,
-        '--ny-wish-accent': `hsl(${activeHue} 94% 86%)`,
-        '--ny-wish-glow': `hsla(${activeHue}, 92%, 72%, 0.86)`,
-        '--ny-breath-ms': `${ROTATION_MS}ms`,
-      }}
-    >
-      {/* Whisper-soft radial glow melting directly into the dark water */}
-      <div className="ny-verse-aura" aria-hidden="true" />
-
-      {/* Screen-reader announcement */}
-      <div className="ny-sr-only" aria-live="polite">
-        {currentWish}
-      </div>
-
-      {/* Row 1: Faceted diamond jewel clasps sitting right on the SIDES of the wish */}
-      <div className="ny-verse-row">
-        <button
-          type="button"
-          onClick={(e) => handleStepWish(-1, e)}
-          aria-label="Previous wish"
-          title="Previous wish"
-          className="ny-clasp-btn ny-clasp-btn--prev"
-        >
-          <span className="ny-clasp-facet" aria-hidden="true" />
-          <MinimalChevron direction="prev" />
-        </button>
-
-        {/* Illuminated open-air corner-bracket love verse — ALL words exact SAME size */}
-        <div className="ny-verse-mount">
-          <span className="ny-bracket ny-bracket--tl" aria-hidden="true" />
-          <span className="ny-bracket ny-bracket--tr" aria-hidden="true" />
-          <span className="ny-bracket ny-bracket--bl" aria-hidden="true" />
-          <span className="ny-bracket ny-bracket--br" aria-hidden="true" />
-
-          <p
-            key={messageIndex}
-            className={`ny-verse-text ${messageVisible ? 'is-visible' : ''} ${
-              isLongWish ? 'is-long' : ''
-            }`}
-          >
-            {wishWords.map((word, wordIdx) => (
-              <Fragment key={`${messageIndex}-${wordIdx}`}>
-                <span
-                  className="ny-verse-word"
-                  style={{ animationDelay: `${wordIdx * 34}ms` }}
-                >
-                  {word}
-                </span>{' '}
-              </Fragment>
-            ))}
-            <span
-              className="ny-verse-emoji ny-verse-word"
-              style={{ animationDelay: `${wishWords.length * 34}ms` }}
-              aria-hidden="true"
-            >
-              {activeWishEmoji}
-            </span>
-          </p>
+    <>
+      <section
+        className={`ny-wish-dock ny-verse-stage ${visible ? 'is-visible' : ''}`}
+        aria-label="Romantic New Year 2027 wishes"
+        onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        style={{
+          '--ny-wish-hue': `${activeHue}`,
+          '--ny-wish-accent': `hsl(${activeHue} 94% 86%)`,
+          '--ny-wish-glow': `hsla(${activeHue}, 92%, 72%, 0.86)`,
+          '--ny-breath-ms': `${ROTATION_MS}ms`,
+        }}
+      >
+        {/* Screen-reader announcement */}
+        <div className="ny-sr-only" aria-live="polite">
+          {currentWish}
         </div>
 
-        <button
-          type="button"
-          onClick={(e) => handleStepWish(1, e)}
-          aria-label="Next wish"
-          title="Next wish"
-          className="ny-clasp-btn ny-clasp-btn--next"
-        >
-          <span className="ny-clasp-facet" aria-hidden="true" />
-          <MinimalChevron direction="next" />
-        </button>
-      </div>
+        {/* Remodeled Romantic Velvet-Glass Love Scroll Banner */}
+        <div className="ny-verse-row">
+          <button
+            type="button"
+            onClick={(e) => handleStepWish(-1, e)}
+            aria-label="Previous wish"
+            title="Previous wish"
+            className="ny-clasp-btn ny-clasp-btn--prev"
+          >
+            <span className="ny-clasp-facet" aria-hidden="true" />
+            <MinimalChevron direction="prev" />
+          </button>
 
-      {/* Row 2: Dedicated uninterrupted full-width Heartbeat ECG Horizon (no buttons on it) */}
-      <HeartbeatHorizon pulseKey={messageIndex} />
-    </section>
+          <div className="ny-verse-mount">
+            <BannerCrownHeart />
+            <span className="ny-mount-sheen" aria-hidden="true" />
+            <BannerSideSwirl side="left" />
+
+            <p
+              key={messageIndex}
+              className={`ny-verse-text ${messageVisible ? 'is-visible' : ''} ${
+                isLongWish ? 'is-long' : ''
+              }`}
+            >
+              {wishWords.map((word, wordIdx) => (
+                <Fragment key={`${messageIndex}-${wordIdx}`}>
+                  <span
+                    className="ny-verse-word"
+                    style={{ animationDelay: `${wordIdx * 34}ms` }}
+                  >
+                    {word}
+                  </span>{' '}
+                </Fragment>
+              ))}
+              <span
+                className="ny-verse-emoji ny-verse-word"
+                style={{ animationDelay: `${wishWords.length * 34}ms` }}
+                aria-hidden="true"
+              >
+                {activeWishEmoji}
+              </span>
+            </p>
+
+            <BannerSideSwirl side="right" />
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => handleStepWish(1, e)}
+            aria-label="Next wish"
+            title="Next wish"
+            className="ny-clasp-btn ny-clasp-btn--next"
+          >
+            <span className="ny-clasp-facet" aria-hidden="true" />
+            <MinimalChevron direction="next" />
+          </button>
+        </div>
+      </section>
+
+      {/* COMPLETELY SEPARATED Standalone Floating ECG Ribbon (100% Transparent, NO Box) */}
+      <HeartbeatHorizon pulseKey={messageIndex} visible={visible} activeHue={activeHue} />
+    </>
   );
 }

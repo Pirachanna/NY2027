@@ -100,7 +100,7 @@ function SignatureFlourish({ side }) {
   );
 }
 
-export default function NewYearTitle({ visible, animKey, name = 'Bhuvaneswari' }) {
+export default function NewYearTitle({ visible, animKey, name = 'Bhuvaneswari', loveText = '' }) {
   const sparkles = useMemo(
     () =>
       Array.from({ length: 26 }, (_, i) => ({
@@ -122,6 +122,15 @@ export default function NewYearTitle({ visible, animKey, name = 'Bhuvaneswari' }
     if (!match) return { label: name, emoji: '' };
     return { label: match[1], emoji: match[2] };
   }, [name]);
+
+  const loveParts = useMemo(() => {
+    if (!loveText) return { text: '', emoji: '' };
+    const match = loveText.match(
+      /^(.*?)(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)$/u
+    );
+    if (!match) return { text: loveText, emoji: '' };
+    return { text: match[1], emoji: match[2] };
+  }, [loveText]);
 
   return (
     <header className={`ny-title-wrap ${visible ? 'visible' : ''}`} key={animKey}>
@@ -184,6 +193,18 @@ export default function NewYearTitle({ visible, animKey, name = 'Bhuvaneswari' }
           </p>
           <SignatureFlourish side="right" />
         </div>
+      )}
+
+      {/* Romantic subtitle right below the name */}
+      {loveParts.text && (
+        <p className="ny-love-sub">
+          <span className="ny-love-sub-text">{loveParts.text}</span>
+          {loveParts.emoji && (
+            <span className="ny-name-emoji ny-love-sub-emoji" aria-hidden="true">
+              {loveParts.emoji}
+            </span>
+          )}
+        </p>
       )}
     </header>
   );
